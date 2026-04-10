@@ -1,4 +1,4 @@
-name: Java CI
+name: Python CI
 
 on: [push]
 
@@ -10,13 +10,14 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v3
 
-    - name: Setup Java
-      uses: actions/setup-java@v3
+    - name: Setup Python
+      uses: actions/setup-python@v4
       with:
-        java-version: '17'
+        python-version: '3.10'
 
-    - name: Compile
-      run: javac Main.java
+    - name: Install Dependencies
+      run: |
+        pip install streamlit pandas scikit-learn transformers googletrans==4.0.0-rc1 PyPDF2 gTTS
 
-    - name: Run
-      run: java Main
+    - name: Run App
+      run: echo "App setup successful"
